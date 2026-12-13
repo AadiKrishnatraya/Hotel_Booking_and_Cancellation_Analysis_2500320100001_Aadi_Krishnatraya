@@ -1,0 +1,7 @@
+room_type_id,room_type_name,room_tier,base_rate_inr,max_occupancy,room_size_sqm
+RM01,Standard,1,4200,2,24
+RM02,Superior,2,5600,2,29
+RM03,Deluxe,3,7400,3,36
+RM04,Executive,4,9800,3,44
+RM05,Suite,5,13500,4,62
+RM06,Family Villa,6,18500,5,88

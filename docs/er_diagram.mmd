@@ -1,0 +1,117 @@
+erDiagram
+    DIM_HOTEL ||--o{ FACT_BOOKING : "hosts"
+    DIM_GUEST ||--o{ FACT_BOOKING : "places"
+    DIM_ROOM_TYPE ||--o{ FACT_BOOKING : "reserved_as"
+    DIM_ROOM_TYPE ||--o{ FACT_BOOKING : "assigned_as"
+    DIM_CHANNEL ||--o{ FACT_BOOKING : "booked_via"
+    DIM_POLICY ||--o{ FACT_BOOKING : "governed_by"
+    DIM_DATE ||--o{ FACT_BOOKING : "booking_date"
+    DIM_DATE ||--o{ FACT_BOOKING : "checkin_date"
+    DIM_DATE ||--o{ FACT_BOOKING : "checkout_date"
+    DIM_DATE ||--o{ FACT_BOOKING : "cancellation_date"
+    FACT_BOOKING ||--o{ FACT_BOOKING_EVENT : "tracks"
+
+    DIM_HOTEL {
+        VARCHAR2 hotel_id PK
+        VARCHAR2 hotel_name
+        VARCHAR2 city
+        VARCHAR2 state
+        VARCHAR2 region
+        VARCHAR2 hotel_type
+        NUMBER star_rating
+        NUMBER total_rooms
+        NUMBER opened_year
+    }
+
+    DIM_GUEST {
+        VARCHAR2 guest_id PK
+        VARCHAR2 loyalty_tier
+        VARCHAR2 guest_segment
+        VARCHAR2 country
+        VARCHAR2 city_tier
+        NUMBER is_repeat_guest
+        NUMBER previous_cancellations
+        NUMBER previous_completed_stays
+        DATE account_created_date
+    }
+
+    DIM_ROOM_TYPE {
+        VARCHAR2 room_type_id PK
+        VARCHAR2 room_type_name
+        NUMBER room_tier
+        NUMBER base_rate_inr
+        NUMBER max_occupancy
+        NUMBER room_size_sqm
+    }
+
+    DIM_CHANNEL {
+        VARCHAR2 channel_id PK
+        VARCHAR2 channel_name
+        VARCHAR2 channel_category
+        NUMBER commission_rate
+        VARCHAR2 booking_team
+    }
+
+    DIM_POLICY {
+        VARCHAR2 policy_id PK
+        VARCHAR2 policy_name
+        NUMBER is_refundable
+        NUMBER cancellation_window_hrs
+        NUMBER deposit_pct
+    }
+
+    DIM_DATE {
+        NUMBER date_key PK
+        DATE full_date
+        NUMBER year_num
+        NUMBER quarter_num
+        NUMBER month_num
+        VARCHAR2 month_name
+        VARCHAR2 year_month
+        VARCHAR2 season_name
+        VARCHAR2 day_name
+        NUMBER is_weekend
+    }
+
+    FACT_BOOKING {
+        VARCHAR2 booking_id PK
+        VARCHAR2 hotel_id FK
+        VARCHAR2 guest_id FK
+        VARCHAR2 room_type_id FK
+        VARCHAR2 assigned_room_type_id FK
+        VARCHAR2 channel_id FK
+        VARCHAR2 policy_id FK
+        NUMBER booking_date_key FK
+        NUMBER checkin_date_key FK
+        NUMBER checkout_date_key FK
+        NUMBER cancellation_date_key FK
+        NUMBER lead_time_days
+        NUMBER total_nights
+        NUMBER weekend_nights
+        NUMBER week_nights
+        NUMBER adults
+        NUMBER children
+        VARCHAR2 meal_plan
+        NUMBER special_requests
+        NUMBER parking_spaces
+        NUMBER adr_inr
+        NUMBER total_booking_value_inr
+        NUMBER commission_inr
+        NUMBER retained_fee_inr
+        NUMBER realized_revenue_inr
+        NUMBER cancellation_loss_inr
+        VARCHAR2 booking_status
+        NUMBER is_cancelled
+        NUMBER is_no_show
+        NUMBER is_repeat_guest
+        NUMBER room_mismatch_flag
+        NUMBER guest_satisfaction_score
+    }
+
+    FACT_BOOKING_EVENT {
+        VARCHAR2 event_id PK
+        VARCHAR2 booking_id FK
+        VARCHAR2 event_type
+        TIMESTAMP event_timestamp
+        VARCHAR2 event_notes
+    }

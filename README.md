@@ -1,0 +1,187 @@
+# Hotel Booking and Cancellation Analysis
+
+An end-to-end, reproducible hospitality data analytics project built for **Meridian Grand Hospitality Group (MGH)** *(fictional organization, synthetic dataset)* demonstrating practical skills in **Python, Pandas, NumPy, Matplotlib, Seaborn, Plotly, scikit-learn, Oracle SQL, Jupyter Notebook, Power BI, Streamlit, and Git/GitHub**.
+
+> **Synthetic Data Notice:** All data in this repository is **synthetically generated** (`SEED = 42`) with zero real personal, medical, or payment card data. Insights describe modeled relationships built into the generator, not real-world hotel performance.
+
+---
+
+## Table of Contents
+- [Overview & Problem Statement](#overview--problem-statement)
+- [Project Objectives](#project-objectives)
+- [Key Computed Results](#key-computed-results)
+- [Technologies Used](#technologies-used)
+- [Dataset Description & Public Sources](#dataset-description--public-sources)
+- [Architecture & Repository Structure](#architecture--repository-structure)
+- [Installation & Execution](#installation--execution)
+- [Oracle SQL Execution](#oracle-sql-execution)
+- [Jupyter Notebook](#jupyter-notebook)
+- [Streamlit Dashboard (Local & Cloud Deploy)](#streamlit-dashboard-local--cloud-deploy)
+- [Power BI Dashboard Package](#power-bi-dashboard-package)
+- [Key Findings & Recommendations](#key-findings--recommendations)
+- [Limitations & Future Improvements](#limitations--future-improvements)
+
+---
+
+## Overview & Problem Statement
+Meridian Grand Hospitality Group (MGH) operates 12 hotels across six Indian cities (Mumbai, New Delhi, Bengaluru, Goa, Jaipur, and Kochi) and experiences substantial revenue leakage and inventory uncertainty caused by reservation cancellations and guest no-shows. Because bookings arrive through diverse channels, deposit policies, and lead-time windows without a unified relational analytics pipeline, revenue managers cannot reliably pinpoint which segments drive cancellations or quantify net revenue lost after commissions and retained fees. This project builds an end-to-end, reproducible data analytics solution—spanning data generation, quality cleaning, Oracle SQL star-schema modeling, Python statistical analysis, Jupyter storytelling, Power BI specifications, and an interactive Streamlit dashboard—to turn raw booking records into actionable cancellation-reduction strategies.
+
+## Project Objectives
+1. Generate a 7-table relational hospitality dataset (~15,000 bookings across 24 months) with manifest-tracked quality defects and clean 100% of rule violations reproducibly.
+2. Design and script an Oracle SQL star schema (`FACT_BOOKING`, `FACT_BOOKING_EVENT`, and 6 dimensions including role-playing `DIM_DATE`) with 12 analytical queries.
+3. Compute 12+ documented hospitality KPIs with zero-division guards and generate 7 publication-ready charts.
+4. Deliver an executed Jupyter Notebook, Power BI build package (DAX + CSVs + layout spec), and a live interactive Streamlit web dashboard.
+
+## Key Computed Results
+
+| Metric | Value |
+| --- | --- |
+| Cleaned Reservations (`2024-01-01` to `2025-12-31`) | **14,945** (from 15,180 raw rows) |
+| Cancelled Bookings / Cancellation Rate | **4,167** (**27.88%**) |
+| No-Show Bookings / No-Show Rate | **499** (**3.34%**) |
+| Completed Stays / Completion Rate | **10,106** (**67.62%**) |
+| Gross Booking Value | **₹359,185,882.25** (₹35.92 Cr) |
+| Realized Revenue | **₹246,919,603.29** (₹24.69 Cr) |
+| Cancellation Revenue Loss | **₹102,097,501.92** (**28.42%** of gross value) |
+| Gross ADR / Net ADR (after commissions) | **₹9,207.77 / ₹8,414.09** |
+| Avg / Median Lead Time | **39.6 / 31.0 days** |
+| Avg Length of Stay (ALOS) | **2.61 nights** |
+| Repeat Guest Share | **56.23%** |
+| Avg Guest Satisfaction (completed stays only) | **4.31 / 5.0** |
+| Optional Stretch Classifier (Logistic Regression) | **ROC-AUC 0.765**, Recall **0.726**, Precision **0.455** |
+
+---
+
+## Technologies Used
+- **Data Engineering & Analytics:** Python 3.13, Pandas, NumPy, scikit-learn
+- **Visualization:** Matplotlib, Seaborn, Plotly
+- **Database / Warehouse:** Oracle SQL (19c / 21c / 23c compatible DDL, DML, Views, CTEs, Window Functions)
+- **Notebooks & Apps:** Jupyter Notebook, nbformat, nbconvert, Streamlit
+- **BI & Modeling:** Power BI Desktop specification, DAX, Mermaid ER diagrams
+
+---
+
+## Dataset Description & Public Sources
+
+Three public datasets were researched and verified (recorded in [docs/topic_design.md](docs/topic_design.md)):
+1. **Hotel Booking Demand Datasets** — António, de Almeida & Nunes (2019), *Data in Brief*, Elsevier (DOI: `10.1016/j.dib.2018.11.126`), **CC BY 4.0**, 119,390 rows, 31 variables.
+2. **Hotel Reservations Dataset** — Kaggle mirror (Ahsan Raza), **36,275 rows**, 19 columns, commonly distributed under CC BY 4.0.
+3. **Inside Airbnb Open Data** — `listings.csv` & `calendar.csv`, **CC BY 4.0** (`https://insideairbnb.com/get-the-data/`).
+
+**Choice:** Synthetic dataset generated by `scripts/generate_data.py` (`SEED = 42`) to support **7 normalized relational tables**, **manifest-audited data-quality defect injection**, Indian hospitality context (INR), and complete offline reproducibility. Full column metadata lives in [docs/data_dictionary.md](docs/data_dictionary.md) and [docs/data_dictionary.csv](docs/data_dictionary.csv).
+
+---
+
+## Architecture & Repository Structure
+
+```text
+Hotel-Booking-and-Cancellation-Analysis/
+├── data/
+│   ├── raw/                  # 7 raw synthetic CSVs (with injected defects)
+│   └── clean/                # 7 cleaned, validated relational CSVs
+├── scripts/
+│   ├── generate_data.py      # Reproducible synthetic generator + manifest
+│   ├── clean_data.py         # Automated Pandas cleaning & quality log
+│   ├── analyze_data.py       # KPIs, 7 Matplotlib/Seaborn charts, stretch ML
+│   └── build_notebook.py     # Programmatic builder for Jupyter Notebook
+├── sql/
+│   ├── oracle_schema.sql     # Oracle star schema DDL, constraints & indexes
+│   ├── oracle_load.sql       # DIM_DATE population & SQL*Loader template
+│   ├── oracle_views.sql      # Analytical & monthly KPI summary views
+│   └── oracle_queries.sql    # 12 Oracle SQL analytical queries
+├── notebooks/
+│   └── Hotel_Booking_and_Cancellation_Analysis_Analysis.ipynb
+├── reports/
+│   ├── charts/               # 7 high-resolution PNG charts
+│   ├── kpis.json             # Machine-readable verified KPI outputs
+│   ├── injected_issues_manifest.csv
+│   └── data_quality_log.csv
+├── powerbi/
+│   ├── dax_measures.dax      # Verified DAX measures
+│   └── POWERBI_SETUP.md      # Data model & 3-page layout instructions
+├── app/
+│   └── streamlit_app.py      # Interactive multi-section Streamlit dashboard
+├── .streamlit/config.toml    # Clean custom Streamlit theme
+├── docs/
+│   ├── topic_design.md       # Domain design, drivers, KPIs, ethics
+│   ├── generator_logic.md    # Logistic model, seasonality & defect logic
+│   ├── problem_statement.md  # 3-sentence problem, objectives, KPI formulas
+│   ├── SRS.md                # Functional & non-functional requirements
+│   ├── data_dictionary.md    # Human-readable data dictionary
+│   ├── data_dictionary.csv   # Machine-readable data dictionary
+│   ├── er_diagram.mmd        # Mermaid ER / star-schema diagram
+│   ├── star_schema.md        # Grain, relationships & draw.io guide
+│   └── insights.md           # Findings, recommendations & limitations
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Installation & Execution
+
+```bash
+cd Hotel-Booking-and-Cancellation-Analysis
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# Run the complete reproducible pipeline
+python scripts/generate_data.py
+python scripts/clean_data.py
+python scripts/analyze_data.py
+python scripts/build_notebook.py
+jupyter nbconvert --to notebook --execute --inplace notebooks/Hotel_Booking_and_Cancellation_Analysis_Analysis.ipynb
+```
+
+## Oracle SQL Execution
+1. Connect to Oracle Database 19c / 21c / 23c (via SQL Developer, SQL*Plus, or Oracle Free container).
+2. Run scripts in order:
+   - `sql/oracle_schema.sql` — creates star-schema tables, constraints, and indexes.
+   - `sql/oracle_load.sql` — populates `DIM_DATE` and provides SQL*Loader / staging instructions for `data/clean/*.csv`.
+   - `sql/oracle_views.sql` — creates `VW_BOOKING_ANALYTICS` and `VW_MONTHLY_KPI_SUMMARY`.
+   - `sql/oracle_queries.sql` — executes 12 analytical queries (aggregations, `CASE WHEN`, `LEFT JOIN`, CTEs, subqueries, `RANK()`, `ROW_NUMBER()`, `LAG()`).
+
+## Jupyter Notebook
+Launch interactively with:
+```bash
+jupyter notebook notebooks/Hotel_Booking_and_Cancellation_Analysis_Analysis.ipynb
+```
+
+## Streamlit Dashboard (Local & Cloud Deploy)
+
+### Run Locally
+```bash
+streamlit run app/streamlit_app.py
+```
+
+### Deploy to Streamlit Community Cloud
+1. Push this project folder to a public or private GitHub repository (ensure `data/clean/*.csv` are **committed** — they are small and contain zero PII).
+2. Visit [https://share.streamlit.io/](https://share.streamlit.io/) and click **New app**.
+3. Select the repository, branch (`main`), and main file path: `app/streamlit_app.py`.
+4. Click **Deploy**. *(Note: This app is ready for deployment and has not been publicly deployed from this local environment.)*
+
+## Power BI Dashboard Package
+Power BI Desktop is unavailable on macOS, so no `.pbix` file is included or claimed. Use the cleaned CSVs in `data/clean/`, DAX measures in [powerbi/dax_measures.dax](powerbi/dax_measures.dax), and step-by-step build instructions in [powerbi/POWERBI_SETUP.md](powerbi/POWERBI_SETUP.md).
+
+---
+
+## Charts & Visualizations (Generated in `reports/charts/`)
+- `01_monthly_booking_cancellation_trend.png` — Dual-axis monthly bookings & cancellation rate trend
+- `02_bookings_by_hotel_type_status.png` — Stacked reservation status by hotel type
+- `03_cancellation_rate_by_policy_and_channel.png` — Side-by-side policy & channel cancellation rates
+- `04_lead_time_by_outcome_boxplot.png` — Lead-time spread for Completed vs. Cancelled bookings
+- `05_hotel_ranking_cancellation_rate.png` — All 12 properties ranked against chain average
+- `06_heatmap_policy_vs_lead_time.png` — Deposit Policy × Lead-Time Bucket risk heatmap
+- `07_revenue_loss_commission_by_channel.png` — Realized revenue, cancellation loss, and commission by channel
+
+---
+
+## Key Findings & Recommendations
+See [docs/insights.md](docs/insights.md) for the complete write-up of 6 computed findings, 5 business recommendations, 3 operational improvements, and 3 limitations.
+
+## Limitations & Future Improvements
+- **Synthetic Data:** Replace synthetic CSVs with anonymized PMS extracts for production decision-making.
+- **Dynamic Capacity & RevPAR:** Add a daily room-inventory table to compute true occupancy % and RevPAR.
+- **Interactive Forecasting:** Extend the baseline logistic classifier into a time-series cancellation forecast powering dynamic overbooking buffers.

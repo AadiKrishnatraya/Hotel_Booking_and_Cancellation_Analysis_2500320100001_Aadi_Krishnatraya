@@ -1,0 +1,13 @@
+hotel_id,hotel_name,city,state,region,hotel_type,star_rating,total_rooms,opened_year
+HTL001,Meridian Grand Marine Drive,Mumbai,Maharashtra,West,City,5,210,2014
+HTL002,Meridian Express BKC,Mumbai,Maharashtra,West,Business,4,165,2019
+HTL003,Meridian Imperial Connaught,New Delhi,Delhi,North,City,5,240,2011
+HTL004,Meridian Aerocity Suites,New Delhi,Delhi,North,Business,4,180,2020
+HTL005,Meridian TechPark Whitefield,Bengaluru,Karnataka,South,Business,4,195,2018
+HTL006,Meridian Garden Indiranagar,Bengaluru,Karnataka,South,Boutique,4,72,2021
+HTL007,Meridian Palm Resort Calangute,Goa,Goa,West,Resort,5,150,2016
+HTL008,Meridian Cliff Retreat Palolem,Goa,Goa,West,Resort,4,88,2022
+HTL009,Meridian Heritage Haveli,Jaipur,Rajasthan,North,Boutique,5,64,2015
+HTL010,Meridian Pink City Residency,Jaipur,Rajasthan,North,City,3,120,2017
+HTL011,Meridian Backwater Resort,Kochi,Kerala,South,Resort,5,110,2013
+HTL012,Meridian Harbour Boutique,Kochi,Kerala,South,Boutique,4,48,2020

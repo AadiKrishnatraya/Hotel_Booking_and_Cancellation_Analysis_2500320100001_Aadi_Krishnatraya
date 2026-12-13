@@ -1,0 +1,21 @@
+issue,rule_applied,rows_affected
+missing_country_guests,Imputed missing country with 'Unknown',95
+missing_city_tier_guests,Imputed missing city_tier with 'Unknown',70
+exact_duplicate_booking_rows,Dropped duplicate booking_id rows keeping first occurrence,180
+inconsistent_booking_status_labels,"Trimmed whitespace, fixed casing and known typos",240
+missing_meal_plan_bookings,Imputed missing meal_plan with mode 'BB',140
+inconsistent_meal_plan_labels,"Standardized casing/aliases (e.g., RO, B&B) to canonical values",200
+invalid_meal_plan_values,Replaced invalid meal_plan categories with mode 'BB',60
+inconsistent_flag_encodings,Standardized Y/N/Yes/No/True/False to 1/0 (is_cancelled & is_repeat_guest),220
+incorrect_date_format_checkin,"Parsed DD/MM/YYYY, MM-DD-YYYY, DD Mon YYYY to ISO YYYY-MM-DD",150
+checkout_before_checkin,"Recomputed checkout_date = checkin_date + max(total_nights, 1)",55
+missing_adults_bookings,Imputed missing adults with dataset median,75
+zero_total_nights,Derived total_nights from (checkout_date - checkin_date),40
+negative_adr_inr,Corrected sign error by taking absolute value of negative ADR,45
+missing_adr_inr_bookings,Imputed missing ADR using room_type median ADR,110
+extreme_outlier_adr_inr,"Replaced extreme ADR > INR 100,000 with room_type median",25
+orphan_hotel_id_fk,Excluded rows with unknown hotel_id not present in hotels.csv,30
+orphan_guest_id_fk,Excluded rows with unknown guest_id not present in guests.csv,25
+orphan_booking_events_fk,Removed events linked to excluded orphan bookings,156
+legitimate_null_cancellation_date_non_error,Retained NULL cancellation_date for non-cancelled bookings,10778
+legitimate_null_satisfaction_score_non_error,Retained NULL guest_satisfaction_score for non-completed stays,4839

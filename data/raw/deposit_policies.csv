@@ -1,0 +1,5 @@
+policy_id,policy_name,is_refundable,cancellation_window_hrs,deposit_pct
+POL01,Non-Refundable,0,0,1.0
+POL02,Refundable - Free Cancel 48h,1,48,0.0
+POL03,Refundable - Partial Deposit,1,72,0.25
+POL04,Pay at Hotel,1,24,0.0

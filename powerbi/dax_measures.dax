@@ -1,0 +1,94 @@
+// ============================================================================
+// DAX Measures — Hotel Booking and Cancellation Analysis (Power BI)
+// Base Fact Table: 'bookings' (cleaned CSV from data/clean/bookings.csv)
+// Calendar Table:  'DIM_DATE' (active relationship to 'bookings'[checkin_date])
+// All rates guard against division by zero with DIVIDE(..., ..., 0).
+// ============================================================================
+
+Total Bookings =
+COUNTROWS ( 'bookings' )
+
+Cancelled Bookings =
+CALCULATE (
+    COUNTROWS ( 'bookings' ),
+    'bookings'[booking_status] = "Cancelled"
+)
+
+No-Show Bookings =
+CALCULATE (
+    COUNTROWS ( 'bookings' ),
+    'bookings'[booking_status] = "No-Show"
+)
+
+Completed Bookings =
+CALCULATE (
+    COUNTROWS ( 'bookings' ),
+    'bookings'[booking_status] = "Completed"
+)
+
+Cancellation Rate % =
+DIVIDE ( [Cancelled Bookings], [Total Bookings], 0 ) * 100
+
+No-Show Rate % =
+DIVIDE ( [No-Show Bookings], [Total Bookings], 0 ) * 100
+
+Completion Rate % =
+DIVIDE ( [Completed Bookings], [Total Bookings], 0 ) * 100
+
+Total Booked Nights =
+SUM ( 'bookings'[total_nights] )
+
+Gross Booking Value INR =
+SUM ( 'bookings'[total_booking_value_inr] )
+
+Total Commission INR =
+SUM ( 'bookings'[commission_inr] )
+
+Realized Revenue INR =
+SUM ( 'bookings'[realized_revenue_inr] )
+
+Cancellation Revenue Loss INR =
+SUM ( 'bookings'[cancellation_loss_inr] )
+
+Revenue Loss Rate % =
+DIVIDE ( [Cancellation Revenue Loss INR], [Gross Booking Value INR], 0 ) * 100
+
+ADR INR =
+DIVIDE ( [Gross Booking Value INR], [Total Booked Nights], 0 )
+
+Net ADR INR =
+DIVIDE ( [Gross Booking Value INR] - [Total Commission INR], [Total Booked Nights], 0 )
+
+Avg Lead Time Days =
+AVERAGE ( 'bookings'[lead_time_days] )
+
+Avg Length of Stay Nights =
+DIVIDE ( [Total Booked Nights], [Total Bookings], 0 )
+
+Repeat Guest Share % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( 'bookings' ), 'bookings'[is_repeat_guest] = 1 ),
+    [Total Bookings],
+    0
+) * 100
+
+Avg Guest Satisfaction =
+CALCULATE (
+    AVERAGE ( 'bookings'[guest_satisfaction_score] ),
+    'bookings'[booking_status] = "Completed",
+    NOT ISBLANK ( 'bookings'[guest_satisfaction_score] )
+)
+
+// Time Intelligence (requires continuous DIM_DATE table marked as Date Table)
+Previous Month Bookings =
+CALCULATE (
+    [Total Bookings],
+    DATEADD ( 'DIM_DATE'[Date], -1, MONTH )
+)
+
+MoM Booking Growth % =
+DIVIDE (
+    [Total Bookings] - [Previous Month Bookings],
+    [Previous Month Bookings],
+    0
+) * 100

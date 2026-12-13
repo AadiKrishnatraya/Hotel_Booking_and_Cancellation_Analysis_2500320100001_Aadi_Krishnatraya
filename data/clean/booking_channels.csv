@@ -1,0 +1,7 @@
+channel_id,channel_name,channel_category,commission_rate,booking_team
+CH01,Direct Website,Direct,0.0,Digital Direct
+CH02,Mobile App,Direct,0.0,Digital Direct
+CH03,OTA - Booking.com,OTA,0.18,Distribution
+CH04,OTA - MakeMyTrip,OTA,0.16,Distribution
+CH05,Corporate Desk,Corporate,0.02,Corporate Sales
+CH06,Travel Agent,Partner,0.1,Trade Partners

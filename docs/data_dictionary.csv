@@ -1,0 +1,72 @@
+Table Name,Column Name,Data Type,Description,Example Value,Validation Rule
+hotels,hotel_id,VARCHAR2(10),Unique identifier for each hotel property (PK),HTL001,NOT NULL; PRIMARY KEY; format HTL###
+hotels,hotel_name,VARCHAR2(100),Display name of the hotel property,Meridian Grand Marine Drive,NOT NULL
+hotels,city,VARCHAR2(50),City where the hotel is located,Mumbai,NOT NULL
+hotels,state,VARCHAR2(50),State or union territory of the hotel,Maharashtra,NOT NULL
+hotels,region,VARCHAR2(20),Geographic region in India,West,NOT NULL; IN ('North','South','West','East')
+hotels,hotel_type,VARCHAR2(20),Operational category of the property,City,NOT NULL; IN ('City','Resort','Business','Boutique')
+hotels,star_rating,NUMBER(1),Official hotel star classification,5,NOT NULL; BETWEEN 1 AND 5
+hotels,total_rooms,NUMBER(4),Total sellable room inventory,210,NOT NULL; > 0
+hotels,opened_year,NUMBER(4),Year the property opened,2014,NOT NULL; BETWEEN 1990 AND 2026
+room_types,room_type_id,VARCHAR2(10),Unique room category identifier (PK),RM01,NOT NULL; PRIMARY KEY; format RM##
+room_types,room_type_name,VARCHAR2(50),Standard name of room category,Standard,NOT NULL; UNIQUE
+room_types,room_tier,NUMBER(1),Hierarchy tier from 1 (lowest) to 6 (highest),1,NOT NULL; BETWEEN 1 AND 6
+room_types,base_rate_inr,NUMBER(10,2),Baseline rack rate per night in INR,4200.00,NOT NULL; > 0
+room_types,max_occupancy,NUMBER(2),Maximum allowed guests in room,2,NOT NULL; BETWEEN 1 AND 8
+room_types,room_size_sqm,NUMBER(4),Approximate floor area in square metres,24,NOT NULL; > 0
+booking_channels,channel_id,VARCHAR2(10),Unique booking channel identifier (PK),CH03,NOT NULL; PRIMARY KEY; format CH##
+booking_channels,channel_name,VARCHAR2(60),Name of booking distribution channel,OTA - Booking.com,NOT NULL; UNIQUE
+booking_channels,channel_category,VARCHAR2(30),High-level channel group,OTA,NOT NULL; IN ('Direct','OTA','Corporate','Partner')
+booking_channels,commission_rate,NUMBER(5,4),Decimal commission rate charged by channel,0.1800,NOT NULL; BETWEEN 0 AND 0.50
+booking_channels,booking_team,VARCHAR2(40),Internal team managing the channel,Distribution,NOT NULL
+deposit_policies,policy_id,VARCHAR2(10),Unique deposit/cancellation policy identifier (PK),POL02,NOT NULL; PRIMARY KEY; format POL##
+deposit_policies,policy_name,VARCHAR2(60),Descriptive policy name,Refundable - Free Cancel 48h,NOT NULL; UNIQUE
+deposit_policies,is_refundable,NUMBER(1),Whether deposit/booking is refundable (1=Yes 0=No),1,NOT NULL; IN (0,1)
+deposit_policies,cancellation_window_hrs,NUMBER(4),Hours prior to check-in for free cancellation,48,NOT NULL; >= 0
+deposit_policies,deposit_pct,NUMBER(4,2),Required upfront deposit fraction (0.00-1.00),0.00,NOT NULL; BETWEEN 0 AND 1
+guests,guest_id,VARCHAR2(12),Pseudonymized guest identifier (PK; no PII),GST00001,NOT NULL; PRIMARY KEY; format GST#####
+guests,loyalty_tier,VARCHAR2(20),Guest loyalty program tier,Gold,NOT NULL; IN ('None','Silver','Gold','Platinum')
+guests,guest_segment,VARCHAR2(30),Primary travel segment,Leisure,NOT NULL; IN ('Leisure','Business','Family','Corporate','Group')
+guests,country,VARCHAR2(50),Guest country of origin,India,NULLABLE (imputed to Unknown if missing in raw)
+guests,city_tier,VARCHAR2(20),Indian city tier or International,Tier 1,NULLABLE (imputed to Unknown if missing in raw)
+guests,is_repeat_guest,NUMBER(1),Whether guest has completed prior stays (1/0),1,NOT NULL; IN (0,1)
+guests,previous_cancellations,NUMBER(3),Count of prior cancelled reservations,0,NOT NULL; >= 0
+guests,previous_completed_stays,NUMBER(3),Count of prior completed stays,4,NOT NULL; >= 0
+guests,account_created_date,DATE,Date guest profile was created,2022-05-14,NOT NULL; valid ISO date
+bookings,booking_id,VARCHAR2(12),Unique reservation identifier (PK),BK000001,NOT NULL; PRIMARY KEY; format BK######
+bookings,hotel_id,VARCHAR2(10),Property booked (FK -> hotels.hotel_id),HTL001,NOT NULL; FOREIGN KEY
+bookings,guest_id,VARCHAR2(12),Guest who placed booking (FK -> guests.guest_id),GST00001,NOT NULL; FOREIGN KEY
+bookings,room_type_id,VARCHAR2(10),Reserved room type (FK -> room_types.room_type_id),RM03,NOT NULL; FOREIGN KEY
+bookings,assigned_room_type_id,VARCHAR2(10),Actually assigned room type (FK -> room_types.room_type_id),RM04,NOT NULL; FOREIGN KEY
+bookings,channel_id,VARCHAR2(10),Distribution channel (FK -> booking_channels.channel_id),CH03,NOT NULL; FOREIGN KEY
+bookings,policy_id,VARCHAR2(10),Deposit policy applied (FK -> deposit_policies.policy_id),POL02,NOT NULL; FOREIGN KEY
+bookings,booking_date,DATE,Date reservation was created,2024-03-10,NOT NULL; <= checkin_date
+bookings,checkin_date,DATE,Scheduled arrival date,2024-05-18,NOT NULL; valid ISO date
+bookings,checkout_date,DATE,Scheduled departure date,2024-05-21,NOT NULL; > checkin_date
+bookings,cancellation_date,DATE,Date reservation was cancelled,2024-04-20,NULLABLE (legitimately NULL if not Cancelled)
+bookings,lead_time_days,NUMBER(4),Days between booking_date and checkin_date,69,NOT NULL; >= 0
+bookings,total_nights,NUMBER(3),Total booked room nights,3,NOT NULL; >= 1
+bookings,weekend_nights,NUMBER(3),Friday/Saturday nights within stay,2,NOT NULL; >= 0
+bookings,week_nights,NUMBER(3),Sunday-Thursday nights within stay,1,NOT NULL; >= 0
+bookings,adults,NUMBER(2),Number of adult guests,2,NOT NULL; >= 1
+bookings,children,NUMBER(2),Number of child guests,0,NOT NULL; >= 0
+bookings,meal_plan,VARCHAR2(20),Selected meal plan,BB,NOT NULL; IN ('Room Only','BB','HB','FB')
+bookings,special_requests,NUMBER(2),Count of special guest requests,1,NOT NULL; >= 0
+bookings,parking_spaces,NUMBER(1),Reserved parking spaces,0,NOT NULL; IN (0,1,2)
+bookings,adr_inr,NUMBER(10,2),Average Daily Rate per night in INR,8450.50,NOT NULL; > 0 and <= 100000
+bookings,total_booking_value_inr,NUMBER(12,2),Gross scheduled booking value (ADR * nights),25351.50,NOT NULL; >= 0
+bookings,commission_inr,NUMBER(12,2),Channel commission amount in INR,4563.27,NOT NULL; >= 0
+bookings,retained_fee_inr,NUMBER(12,2),Deposit/fee retained on cancellation or no-show,0.00,NOT NULL; >= 0
+bookings,realized_revenue_inr,NUMBER(12,2),Actual recognized revenue in INR,25351.50,NOT NULL; >= 0
+bookings,cancellation_loss_inr,NUMBER(12,2),Unrecovered revenue lost due to cancellation,0.00,NOT NULL; >= 0
+bookings,booking_status,VARCHAR2(20),Final/current reservation status,Completed,NOT NULL; IN ('Completed','Cancelled','No-Show','Confirmed','Checked-In')
+bookings,is_cancelled,NUMBER(1),Binary flag: 1 if Cancelled else 0,0,NOT NULL; IN (0,1)
+bookings,is_no_show,NUMBER(1),Binary flag: 1 if No-Show else 0,0,NOT NULL; IN (0,1)
+bookings,is_repeat_guest,NUMBER(1),Binary flag: 1 if repeat guest else 0,1,NOT NULL; IN (0,1)
+bookings,room_mismatch_flag,NUMBER(1),1 if assigned_room_type_id != room_type_id,0,NOT NULL; IN (0,1)
+bookings,guest_satisfaction_score,NUMBER(2,1),Post-stay rating (1.0-5.0),4.4,NULLABLE (legitimately NULL unless Completed)
+booking_events,event_id,VARCHAR2(12),Unique lifecycle event identifier (PK),EVT000001,NOT NULL; PRIMARY KEY; format EVT######
+booking_events,booking_id,VARCHAR2(12),Linked reservation (FK -> bookings.booking_id),BK000001,NOT NULL; FOREIGN KEY
+booking_events,event_type,VARCHAR2(30),Lifecycle event type,Check-In,NOT NULL; IN ('Created','Modified','Room Upgraded','Check-In','Check-Out','Cancelled','Refund Issued','No-Show')
+booking_events,event_timestamp,TIMESTAMP,Date and time event occurred,2024-05-18 14:22:00,NOT NULL; valid timestamp
+booking_events,event_notes,VARCHAR2(255),Descriptive note for event,Guest checked in,NULLABLE
