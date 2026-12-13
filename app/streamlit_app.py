@@ -46,260 +46,229 @@ BUCKET_ORDER = ["0-7 Days", "8-30 Days", "31-60 Days", "61-120 Days", "121+ Days
 
 
 def inject_custom_css() -> None:
-    """Apply bespoke luxury-hospitality styling across the dashboard."""
-    st.markdown(
-        f"""
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
-            html, body, [class*="css"] {{
-                font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            }}
-
-            .stApp {{
-                background-color: {IVORY};
-            }}
-
-            /* Sidebar polish */
-            section[data-testid="stSidebar"] {{
-                background: linear-gradient(180deg, {NAVY} 0%, #152E47 100%);
-                color: #F1F5F9;
-            }}
-            section[data-testid="stSidebar"] * {{
-                color: #E2E8F0 !important;
-            }}
-            section[data-testid="stSidebar"] .stMultiSelect span[data-baseweb="tag"] {{
-                background-color: rgba(197, 155, 76, 0.25) !important;
-                border: 1px solid rgba(197, 155, 76, 0.55) !important;
-                color: #FAF8F4 !important;
-            }}
-            section[data-testid="stSidebar"] hr {{
-                border-color: rgba(255, 255, 255, 0.14) !important;
-            }}
-            .sidebar-brand {{
-                padding: 0.4rem 0 0.8rem 0;
-                border-bottom: 1px solid rgba(197, 155, 76, 0.35);
-                margin-bottom: 1rem;
-            }}
-            .sidebar-brand-eyebrow {{
-                font-size: 0.68rem;
-                letter-spacing: 0.16em;
-                text-transform: uppercase;
-                color: {GOLD} !important;
-                font-weight: 700;
-            }}
-            .sidebar-brand-title {{
-                font-family: 'Playfair Display', Georgia, serif;
-                font-size: 1.28rem;
-                color: #FFFFFF !important;
-                margin: 0.15rem 0 0 0;
-                line-height: 1.2;
-            }}
-            .sidebar-coverage {{
-                background: rgba(255, 255, 255, 0.07);
-                border: 1px solid rgba(197, 155, 76, 0.35);
-                border-radius: 10px;
-                padding: 0.65rem 0.8rem;
-                margin-top: 0.7rem;
-                font-size: 0.78rem;
-            }}
-
-            /* Hero banner */
-            .hero-banner {{
-                background: linear-gradient(125deg, {NAVY} 0%, #1B3B5A 62%, #24476B 100%);
-                border-radius: 16px;
-                padding: 1.65rem 2rem;
-                color: #FFFFFF;
-                border: 1px solid rgba(197, 155, 76, 0.35);
-                box-shadow: 0 12px 28px -12px rgba(15, 36, 57, 0.28);
-                margin-bottom: 1.2rem;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 1rem;
-            }}
-            .hero-eyebrow {{
-                font-size: 0.72rem;
-                letter-spacing: 0.18em;
-                text-transform: uppercase;
-                color: {GOLD};
-                font-weight: 700;
-                margin-bottom: 0.25rem;
-            }}
-            .hero-title {{
-                font-family: 'Playfair Display', Georgia, serif;
-                font-size: 2rem;
-                font-weight: 700;
-                color: #FFFFFF;
-                margin: 0;
-                line-height: 1.15;
-            }}
-            .hero-subtitle {{
-                font-size: 0.9rem;
-                color: #CBD5E1;
-                margin-top: 0.35rem;
-            }}
-            .hero-badges {{
-                display: flex;
-                gap: 0.55rem;
-                flex-wrap: wrap;
-            }}
-            .hero-badge {{
-                background: rgba(255, 255, 255, 0.10);
-                border: 1px solid rgba(255, 255, 255, 0.20);
-                border-radius: 999px;
-                padding: 0.38rem 0.85rem;
-                font-size: 0.76rem;
-                color: #F8FAFC;
-                font-weight: 500;
-            }}
-            .hero-badge-gold {{
-                background: rgba(197, 155, 76, 0.20);
-                border-color: rgba(197, 155, 76, 0.55);
-                color: #FDE68A;
-            }}
-
-            /* Custom KPI Cards */
-            .kpi-card {{
-                background: #FFFFFF;
-                border-radius: 14px;
-                padding: 1.15rem 1.25rem;
-                border: 1px solid {BORDER};
-                border-top: 3px solid {NAVY};
-                box-shadow: 0 4px 14px -6px rgba(15, 36, 57, 0.08);
-                height: 100%;
-                transition: transform 0.15s ease, box-shadow 0.15s ease;
-            }}
-            .kpi-card:hover {{
-                transform: translateY(-2px);
-                box-shadow: 0 10px 22px -10px rgba(15, 36, 57, 0.16);
-            }}
-            .kpi-card.gold {{ border-top-color: {GOLD}; }}
-            .kpi-card.teal {{ border-top-color: {TEAL}; }}
-            .kpi-card.coral {{ border-top-color: {CORAL}; }}
-
-            .kpi-label {{
-                font-size: 0.73rem;
-                font-weight: 700;
-                letter-spacing: 0.09em;
-                text-transform: uppercase;
-                color: {SLATE};
-                margin-bottom: 0.45rem;
-            }}
-            .kpi-value {{
-                font-size: 1.85rem;
-                font-weight: 700;
-                color: {NAVY};
-                line-height: 1.1;
-                font-variant-numeric: tabular-nums;
-            }}
-            .kpi-meta {{
-                display: inline-block;
-                margin-top: 0.5rem;
-                padding: 0.18rem 0.55rem;
-                border-radius: 999px;
-                font-size: 0.74rem;
-                font-weight: 600;
-                background: #F1F5F9;
-                color: {NAVY_SOFT};
-            }}
-            .kpi-meta.danger {{
-                background: #FEE2E2;
-                color: #B91C1C;
-            }}
-            .kpi-meta.success {{
-                background: #CCFBF1;
-                color: #0F766E;
-            }}
-            .kpi-meta.gold {{
-                background: #FEF3C7;
-                color: #92400E;
-            }}
-
-            /* Section headers */
-            .section-eyebrow {{
-                font-size: 0.7rem;
-                font-weight: 700;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: {GOLD};
-                margin-top: 0.6rem;
-                margin-bottom: 0.1rem;
-            }}
-            .section-title {{
-                font-family: 'Playfair Display', Georgia, serif;
-                font-size: 1.38rem;
-                font-weight: 700;
-                color: {NAVY};
-                margin-bottom: 0.75rem;
-            }}
-
-            /* Insight cards */
-            .insight-card {{
-                background: #FFFFFF;
-                border-radius: 12px;
-                padding: 1rem 1.2rem;
-                border: 1px solid {BORDER};
-                border-left: 4px solid {NAVY};
-                box-shadow: 0 3px 10px -6px rgba(15, 36, 57, 0.08);
-                margin-bottom: 0.8rem;
-                height: 100%;
-            }}
-            .insight-card.danger {{ border-left-color: {CORAL}; }}
-            .insight-card.success {{ border-left-color: {TEAL}; }}
-            .insight-card.gold {{ border-left-color: {GOLD}; }}
-            .insight-kicker {{
-                font-size: 0.68rem;
-                font-weight: 700;
-                letter-spacing: 0.11em;
-                text-transform: uppercase;
-                color: {SLATE};
-                margin-bottom: 0.25rem;
-            }}
-            .insight-headline {{
-                font-size: 1.05rem;
-                font-weight: 700;
-                color: {NAVY};
-                margin-bottom: 0.2rem;
-            }}
-            .insight-body {{
-                font-size: 0.86rem;
-                color: #334155;
-                line-height: 1.45;
-            }}
-
-            /* Recovery simulator box */
-            .sim-box {{
-                background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF0 100%);
-                border: 1px solid rgba(197, 155, 76, 0.55);
-                border-radius: 14px;
-                padding: 1.2rem 1.4rem;
-                margin-top: 0.5rem;
-            }}
-            .sim-result {{
-                font-family: 'Playfair Display', Georgia, serif;
-                font-size: 2rem;
-                font-weight: 700;
-                color: {TEAL};
-                line-height: 1.1;
-            }}
-
-            /* Chart wrapper */
-            div[data-testid="stPlotlyChart"] {{
-                background: #FFFFFF;
-                border: 1px solid {BORDER};
-                border-radius: 14px;
-                padding: 0.5rem 0.6rem 0.25rem 0.6rem;
-                box-shadow: 0 4px 12px -8px rgba(15, 36, 57, 0.08);
-            }}
-
-            /* Hide default Streamlit footer noise */
-            footer {{ visibility: hidden; }}
-            .block-container {{ padding-top: 1.4rem; padding-bottom: 2.2rem; }}
-        </style>
-        """,
-        unsafe_allow_html=True,
+    """Apply bespoke luxury-hospitality styling via st.html (bypasses Markdown)."""
+    st.html(
+        f"""<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+html, body, [class*="css"] {{
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}}
+.stApp {{
+    background-color: {IVORY};
+}}
+section[data-testid="stSidebar"] {{
+    background: linear-gradient(180deg, {NAVY} 0%, #152E47 100%);
+    color: #F1F5F9;
+}}
+section[data-testid="stSidebar"] * {{
+    color: #E2E8F0 !important;
+}}
+section[data-testid="stSidebar"] .stMultiSelect span[data-baseweb="tag"] {{
+    background-color: rgba(197, 155, 76, 0.25) !important;
+    border: 1px solid rgba(197, 155, 76, 0.55) !important;
+    color: #FAF8F4 !important;
+}}
+section[data-testid="stSidebar"] hr {{
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}}
+.sidebar-brand {{
+    padding: 0.4rem 0 0.8rem 0;
+    border-bottom: 1px solid rgba(197, 155, 76, 0.35);
+    margin-bottom: 1rem;
+}}
+.sidebar-brand-eyebrow {{
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: {GOLD} !important;
+    font-weight: 700;
+}}
+.sidebar-brand-title {{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.28rem;
+    color: #FFFFFF !important;
+    margin: 0.15rem 0 0 0;
+    line-height: 1.2;
+}}
+.sidebar-coverage {{
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(197, 155, 76, 0.35);
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    margin-top: 0.7rem;
+    font-size: 0.78rem;
+}}
+.hero-banner {{
+    background: linear-gradient(125deg, {NAVY} 0%, #1B3B5A 62%, #24476B 100%);
+    border-radius: 16px;
+    padding: 1.65rem 2rem;
+    color: #FFFFFF;
+    border: 1px solid rgba(197, 155, 76, 0.35);
+    box-shadow: 0 12px 28px -12px rgba(15, 36, 57, 0.28);
+    margin-bottom: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}}
+.hero-eyebrow {{
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {GOLD};
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}}
+.hero-title {{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+    line-height: 1.15;
+}}
+.hero-subtitle {{
+    font-size: 0.9rem;
+    color: #CBD5E1;
+    margin-top: 0.35rem;
+}}
+.hero-badges {{
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}}
+.hero-badge {{
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 999px;
+    padding: 0.38rem 0.85rem;
+    font-size: 0.76rem;
+    color: #F8FAFC;
+    font-weight: 500;
+}}
+.hero-badge-gold {{
+    background: rgba(197, 155, 76, 0.20);
+    border-color: rgba(197, 155, 76, 0.55);
+    color: #FDE68A;
+}}
+.kpi-card {{
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid {BORDER};
+    border-top: 3px solid {NAVY};
+    box-shadow: 0 4px 14px -6px rgba(15, 36, 57, 0.08);
+    height: 100%;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}}
+.kpi-card:hover {{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -10px rgba(15, 36, 57, 0.16);
+}}
+.kpi-card.gold {{ border-top-color: {GOLD}; }}
+.kpi-card.teal {{ border-top-color: {TEAL}; }}
+.kpi-card.coral {{ border-top-color: {CORAL}; }}
+.kpi-label {{
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: {SLATE};
+    margin-bottom: 0.45rem;
+}}
+.kpi-value {{
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: {NAVY};
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}}
+.kpi-meta {{
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: #F1F5F9;
+    color: {NAVY_SOFT};
+}}
+.kpi-meta.danger {{ background: #FEE2E2; color: #B91C1C; }}
+.kpi-meta.success {{ background: #CCFBF1; color: #0F766E; }}
+.kpi-meta.gold {{ background: #FEF3C7; color: #92400E; }}
+.section-eyebrow {{
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: {GOLD};
+    margin-top: 0.6rem;
+    margin-bottom: 0.1rem;
+}}
+.section-title {{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: {NAVY};
+    margin-bottom: 0.75rem;
+}}
+.insight-card {{
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    border: 1px solid {BORDER};
+    border-left: 4px solid {NAVY};
+    box-shadow: 0 3px 10px -6px rgba(15, 36, 57, 0.08);
+    margin-bottom: 0.8rem;
+    height: 100%;
+}}
+.insight-card.danger {{ border-left-color: {CORAL}; }}
+.insight-card.success {{ border-left-color: {TEAL}; }}
+.insight-card.gold {{ border-left-color: {GOLD}; }}
+.insight-kicker {{
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: {SLATE};
+    margin-bottom: 0.25rem;
+}}
+.insight-headline {{
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: {NAVY};
+    margin-bottom: 0.2rem;
+}}
+.insight-body {{
+    font-size: 0.86rem;
+    color: #334155;
+    line-height: 1.45;
+}}
+.sim-box {{
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF0 100%);
+    border: 1px solid rgba(197, 155, 76, 0.55);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 0.5rem;
+}}
+.sim-result {{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: {TEAL};
+    line-height: 1.1;
+}}
+div[data-testid="stPlotlyChart"] {{
+    background: #FFFFFF;
+    border: 1px solid {BORDER};
+    border-radius: 14px;
+    padding: 0.5rem 0.6rem 0.25rem 0.6rem;
+    box-shadow: 0 4px 12px -8px rgba(15, 36, 57, 0.08);
+}}
+footer {{ visibility: hidden; }}
+.block-container {{ padding-top: 1.4rem; padding-bottom: 2.2rem; }}
+</style>"""
     )
 
 
@@ -320,28 +289,22 @@ def style_fig(fig: go.Figure, title: str, height: int = 370) -> go.Figure:
 
 
 def render_kpi_card(label: str, value: str, meta: str, accent: str = "", meta_tone: str = "") -> None:
-    st.markdown(
-        f"""
-        <div class="kpi-card {accent}">
-            <div class="kpi-label">{label}</div>
-            <div class="kpi-value">{value}</div>
-            <span class="kpi-meta {meta_tone}">{meta}</span>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.html(
+        f'<div class="kpi-card {accent}">'
+        f'<div class="kpi-label">{label}</div>'
+        f'<div class="kpi-value">{value}</div>'
+        f'<span class="kpi-meta {meta_tone}">{meta}</span>'
+        f'</div>'
     )
 
 
 def render_insight_card(kicker: str, headline: str, body: str, tone: str = "") -> None:
-    st.markdown(
-        f"""
-        <div class="insight-card {tone}">
-            <div class="insight-kicker">{kicker}</div>
-            <div class="insight-headline">{headline}</div>
-            <div class="insight-body">{body}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.html(
+        f'<div class="insight-card {tone}">'
+        f'<div class="insight-kicker">{kicker}</div>'
+        f'<div class="insight-headline">{headline}</div>'
+        f'<div class="insight-body">{body}</div>'
+        f'</div>'
     )
 
 
@@ -395,14 +358,11 @@ def main() -> None:
     # Sidebar Navigation & Filters
     # -----------------------------------------------------------------------
     with st.sidebar:
-        st.markdown(
-            """
-            <div class="sidebar-brand">
-                <div class="sidebar-brand-eyebrow">Meridian Grand</div>
-                <div class="sidebar-brand-title">Revenue &amp; Cancellation Intelligence</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
+        st.html(
+            '<div class="sidebar-brand">'
+            '<div class="sidebar-brand-eyebrow">Meridian Grand</div>'
+            '<div class="sidebar-brand-title">Revenue &amp; Cancellation Intelligence</div>'
+            '</div>'
         )
 
         page = st.radio(
@@ -457,35 +417,29 @@ def main() -> None:
     n_hotels = filtered["hotel_id"].nunique() if not filtered.empty else 0
 
     with st.sidebar:
-        st.markdown(
-            f"""
-            <div class="sidebar-coverage">
-                <strong style="color:#FDE68A !important;">Active Slice:</strong> {len(filtered):,} / {len(df):,} bookings ({coverage_pct:.1f}%)<br/>
-                <strong style="color:#FDE68A !important;">Properties:</strong> {n_hotels} of {df['hotel_id'].nunique()} hotels
-            </div>
-            """,
-            unsafe_allow_html=True,
+        st.html(
+            f'<div class="sidebar-coverage">'
+            f'<strong style="color:#FDE68A !important;">Active Slice:</strong> {len(filtered):,} / {len(df):,} bookings ({coverage_pct:.1f}%)<br/>'
+            f'<strong style="color:#FDE68A !important;">Properties:</strong> {n_hotels} of {df["hotel_id"].nunique()} hotels'
+            f'</div>'
         )
 
     # -----------------------------------------------------------------------
     # Hero Banner
     # -----------------------------------------------------------------------
-    st.markdown(
-        f"""
-        <div class="hero-banner">
-            <div>
-                <div class="hero-eyebrow">Meridian Grand Hospitality Group &bull; Analytics Suite</div>
-                <h1 class="hero-title">Hotel Booking &amp; Cancellation Analysis</h1>
-                <div class="hero-subtitle">Interactive revenue-leakage diagnostics across channels, deposit policies, lead times, and properties.</div>
-            </div>
-            <div class="hero-badges">
-                <span class="hero-badge">{n_hotels} Properties</span>
-                <span class="hero-badge">{start_d.strftime('%b %Y')} &ndash; {end_d.strftime('%b %Y')}</span>
-                <span class="hero-badge hero-badge-gold">Synthetic Data &bull; SEED=42</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.html(
+        f'<div class="hero-banner">'
+        f'<div>'
+        f'<div class="hero-eyebrow">Meridian Grand Hospitality Group &bull; Analytics Suite</div>'
+        f'<h1 class="hero-title">Hotel Booking &amp; Cancellation Analysis</h1>'
+        f'<div class="hero-subtitle">Interactive revenue-leakage diagnostics across channels, deposit policies, lead times, and properties.</div>'
+        f'</div>'
+        f'<div class="hero-badges">'
+        f'<span class="hero-badge">{n_hotels} Properties</span>'
+        f'<span class="hero-badge">{start_d.strftime("%b %Y")} &ndash; {end_d.strftime("%b %Y")}</span>'
+        f'<span class="hero-badge hero-badge-gold">Synthetic Data &bull; SEED=42</span>'
+        f'</div>'
+        f'</div>'
     )
 
     if filtered.empty:
@@ -546,7 +500,7 @@ def main() -> None:
                 meta_tone="gold",
             )
 
-        st.markdown('<div class="section-eyebrow">Booking Momentum</div><div class="section-title">Portfolio Trend &amp; Status Composition</div>', unsafe_allow_html=True)
+        st.html('<div class="section-eyebrow">Booking Momentum</div><div class="section-title">Portfolio Trend &amp; Status Composition</div>')
 
         col_l, col_r = st.columns((1.45, 1))
         with col_l:
@@ -601,7 +555,7 @@ def main() -> None:
             fig_status.update_layout(showlegend=False)
             st.plotly_chart(fig_status, width="stretch")
 
-        st.markdown('<div class="section-eyebrow">Segment Risk</div><div class="section-title">Channel, Policy &amp; Property Risk Matrix</div>', unsafe_allow_html=True)
+        st.html('<div class="section-eyebrow">Segment Risk</div><div class="section-title">Channel, Policy &amp; Property Risk Matrix</div>')
 
         col_b1, col_b2 = st.columns(2)
         with col_b1:
@@ -645,7 +599,7 @@ def main() -> None:
     # PAGE 2: Drivers & Economics
     # -----------------------------------------------------------------------
     elif page == "Drivers & Economics":
-        st.markdown('<div class="section-eyebrow">Diagnostic Deep-Dive</div><div class="section-title">Cancellation Drivers &amp; Commission Economics</div>', unsafe_allow_html=True)
+        st.html('<div class="section-eyebrow">Diagnostic Deep-Dive</div><div class="section-title">Cancellation Drivers &amp; Commission Economics</div>')
 
         c1, c2 = st.columns(2)
         with c1:
@@ -738,7 +692,7 @@ def main() -> None:
     # PAGE 3: Insights & Revenue Recovery Simulator
     # -----------------------------------------------------------------------
     elif page == "Insights & Simulator":
-        st.markdown('<div class="section-eyebrow">Live Diagnostics</div><div class="section-title">Executive Risk &amp; Opportunity Cards</div>', unsafe_allow_html=True)
+        st.html('<div class="section-eyebrow">Live Diagnostics</div><div class="section-title">Executive Risk &amp; Opportunity Cards</div>')
 
         top_ch = filtered.groupby("channel_name")["is_cancelled"].mean().mul(100).sort_values(ascending=False)
         top_pol = filtered.groupby("policy_name")["is_cancelled"].mean().mul(100).sort_values(ascending=False)
@@ -776,7 +730,7 @@ def main() -> None:
             )
 
         # Unique Interactive Feature: What-If Revenue Recovery Simulator
-        st.markdown('<div class="section-eyebrow">Interactive Scenario</div><div class="section-title">What-If Cancellation Recovery Simulator</div>', unsafe_allow_html=True)
+        st.html('<div class="section-eyebrow">Interactive Scenario</div><div class="section-title">What-If Cancellation Recovery Simulator</div>')
 
         sim_col1, sim_col2 = st.columns((1.15, 1))
         with sim_col1:
@@ -797,17 +751,14 @@ def main() -> None:
             saved_bookings = min(saved_bookings, cancelled_count)
             recovered_revenue = saved_bookings * avg_loss_per_cancel
             new_rate = max(0.0, cancel_rate - reduction_pp)
-            st.markdown(
-                f"""
-                <div class="sim-box">
-                    <div class="kpi-label">Estimated Revenue Recovered</div>
-                    <div class="sim-result">{format_inr(recovered_revenue)}</div>
-                    <div style="font-size:0.86rem;color:#334155;margin-top:0.35rem;">
-                        <strong>{saved_bookings:,}</strong> stays saved &bull; New cancel rate: <strong>{new_rate:.1f}%</strong>
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+            st.html(
+                f'<div class="sim-box">'
+                f'<div class="kpi-label">Estimated Revenue Recovered</div>'
+                f'<div class="sim-result">{format_inr(recovered_revenue)}</div>'
+                f'<div style="font-size:0.86rem;color:#334155;margin-top:0.35rem;">'
+                f'<strong>{saved_bookings:,}</strong> stays saved &bull; New cancel rate: <strong>{new_rate:.1f}%</strong>'
+                f'</div>'
+                f'</div>'
             )
 
         st.caption("Disclaimer: Scenario estimates use synthetic data (SEED=42) averages and are for educational analytics illustration only.")
@@ -816,7 +767,7 @@ def main() -> None:
     # PAGE 4: Data Explorer
     # -----------------------------------------------------------------------
     else:
-        st.markdown('<div class="section-eyebrow">Granular Inspection</div><div class="section-title">Filtered Reservation Explorer</div>', unsafe_allow_html=True)
+        st.html('<div class="section-eyebrow">Granular Inspection</div><div class="section-title">Filtered Reservation Explorer</div>')
 
         search_q = st.text_input("Search by Booking ID, Hotel Name, or Channel", placeholder="e.g., BK000120 or Backwater or Booking.com")
         explorer_df = filtered.copy()
