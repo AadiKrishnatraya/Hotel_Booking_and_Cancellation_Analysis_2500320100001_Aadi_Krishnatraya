@@ -41,40 +41,96 @@ SEASON_MAP = {
 BUCKET_ORDER = ["0-7 days", "8-30 days", "31-60 days", "61-120 days", "121+ days"]
 
 
-def inject_css() -> None:
+def get_palette(dark: bool) -> dict[str, str]:
+    """Return consistent surface, text, and data colors for light or dark mode."""
+    if dark:
+        return {
+            "bg": "#0F172A",
+            "card": "#1E293B",
+            "sidebar": "#111827",
+            "text": "#F1F5F9",
+            "text_body": "#CBD5E1",
+            "muted": "#94A3B8",
+            "border": "#334155",
+            "grid": "#263449",
+            "meta_bg": "#1F2937",
+            "blue": "#60A5FA",
+            "blue_light": "#3B82F6",
+            "teal": "#2DD4BF",
+            "red": "#F87171",
+            "amber": "#FBBF24",
+            "gray_bar": "#475569",
+            "heat_low": "#1E293B",
+            "heat_mid": "#92400E",
+            "hover_bg": "#0B1120",
+        }
+    return {
+        "bg": "#F5F6F8",
+        "card": "#FFFFFF",
+        "sidebar": "#FFFFFF",
+        "text": "#111827",
+        "text_body": "#374151",
+        "muted": "#6B7280",
+        "border": "#E5E7EB",
+        "grid": "#F3F4F6",
+        "meta_bg": "#F9FAFB",
+        "blue": "#2B4C7E",
+        "blue_light": "#93B1D8",
+        "teal": "#0F766E",
+        "red": "#C83E4D",
+        "amber": "#B45309",
+        "gray_bar": "#CBD5E1",
+        "heat_low": "#F3F4F6",
+        "heat_mid": "#FDE68A",
+        "hover_bg": "#111827",
+    }
+
+
+def inject_css(p: dict[str, str], dark: bool) -> None:
+    label_css = (
+        f"section[data-testid=\"stSidebar\"] label, "
+        f"section[data-testid=\"stSidebar\"] .stRadio p, "
+        f"section[data-testid=\"stSidebar\"] .stCaption, "
+        f"section[data-testid=\"stSidebar\"] .stMarkdown p, "
+        f".stSlider label, .stTextInput label, .stSelectbox label, .stDownloadButton button "
+        f"{{ color: {p['text']} !important; }}"
+        if dark else ""
+    )
     st.html(
         f"""<style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 html, body, .stApp {{
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: {TEXT};
+    color: {p['text']};
 }}
-.stApp {{ background-color: #F5F6F8; }}
+.stApp {{ background-color: {p['bg']}; }}
 .block-container {{
     padding-top: 1.5rem;
     padding-bottom: 2rem;
     max-width: 1380px;
 }}
 footer {{ visibility: hidden; }}
+header[data-testid="stHeader"] {{ background-color: {p['bg']}; }}
 section[data-testid="stSidebar"] {{
-    background-color: #FFFFFF;
-    border-right: 1px solid {BORDER};
+    background-color: {p['sidebar']};
+    border-right: 1px solid {p['border']};
 }}
+{label_css}
 .page-title {{
     font-size: 1.45rem;
     font-weight: 700;
-    color: {TEXT};
+    color: {p['text']};
     letter-spacing: -0.02em;
     margin: 0;
 }}
 .page-sub {{
     font-size: 0.85rem;
-    color: {MUTED};
+    color: {p['muted']};
     margin: 0.2rem 0 1.1rem 0;
 }}
 .metric-box {{
-    background: #FFFFFF;
-    border: 1px solid {BORDER};
+    background: {p['card']};
+    border: 1px solid {p['border']};
     border-radius: 8px;
     padding: 0.95rem 1.1rem;
     height: 100%;
@@ -82,44 +138,44 @@ section[data-testid="stSidebar"] {{
 .metric-label {{
     font-size: 0.78rem;
     font-weight: 500;
-    color: {MUTED};
+    color: {p['muted']};
     margin-bottom: 0.35rem;
 }}
 .metric-val {{
     font-size: 1.55rem;
     font-weight: 700;
-    color: {TEXT};
+    color: {p['text']};
     line-height: 1.15;
     font-variant-numeric: tabular-nums;
 }}
 .metric-sub {{
     font-size: 0.76rem;
-    color: {MUTED};
+    color: {p['muted']};
     margin-top: 0.3rem;
 }}
-.metric-sub.bad {{ color: {RED}; }}
-.metric-sub.good {{ color: {TEAL}; }}
+.metric-sub.bad {{ color: {p['red']}; }}
+.metric-sub.good {{ color: {p['teal']}; }}
 .sec-label {{
     font-size: 0.95rem;
     font-weight: 600;
-    color: {TEXT};
+    color: {p['text']};
     margin: 1.25rem 0 0.55rem 0;
 }}
 .note-box {{
-    background: #FFFFFF;
-    border: 1px solid {BORDER};
-    border-left: 3px solid {BLUE};
+    background: {p['card']};
+    border: 1px solid {p['border']};
+    border-left: 3px solid {p['blue']};
     border-radius: 6px;
     padding: 0.85rem 1rem;
     margin-bottom: 0.65rem;
     font-size: 0.86rem;
-    color: #374151;
+    color: {p['text_body']};
     line-height: 1.5;
 }}
-.note-box strong {{ color: {TEXT}; }}
+.note-box strong {{ color: {p['text']}; }}
 .split-bar-wrap {{
-    background: #FFFFFF;
-    border: 1px solid {BORDER};
+    background: {p['card']};
+    border: 1px solid {p['border']};
     border-radius: 8px;
     padding: 0.8rem 1.1rem;
     margin-top: 0.75rem;
@@ -128,7 +184,7 @@ section[data-testid="stSidebar"] {{
     display: flex;
     justify-content: space-between;
     font-size: 0.78rem;
-    color: #374151;
+    color: {p['text_body']};
     margin-bottom: 0.45rem;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -138,19 +194,19 @@ section[data-testid="stSidebar"] {{
     height: 8px;
     border-radius: 4px;
     overflow: hidden;
-    background: #E5E7EB;
+    background: {p['border']};
 }}
 div[data-testid="stPlotlyChart"] {{
-    background: #FFFFFF;
-    border: 1px solid {BORDER};
+    background: {p['card']};
+    border: 1px solid {p['border']};
     border-radius: 8px;
     padding: 0.35rem 0.45rem 0.15rem 0.45rem;
 }}
 .sidebar-meta {{
     font-size: 0.76rem;
-    color: {MUTED};
-    background: #F9FAFB;
-    border: 1px solid {BORDER};
+    color: {p['muted']};
+    background: {p['meta_bg']};
+    border: 1px solid {p['border']};
     border-radius: 6px;
     padding: 0.6rem 0.75rem;
     margin-top: 0.75rem;
@@ -170,18 +226,18 @@ def metric_box(label: str, value: str, sub: str, tone: str = "") -> None:
     )
 
 
-def style_fig(fig: go.Figure, title: str, height: int = 340) -> go.Figure:
+def style_fig(fig: go.Figure, title: str, p: dict[str, str], height: int = 340) -> go.Figure:
     fig.update_layout(
-        title=dict(text=title, font=dict(family="Inter, sans-serif", size=13, color=TEXT), x=0.015, y=0.96),
+        title=dict(text=title, font=dict(family="Inter, sans-serif", size=13, color=p["text"]), x=0.015, y=0.96),
         height=height,
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(family="Inter, sans-serif", color="#374151", size=11.5),
+        paper_bgcolor=p["card"],
+        plot_bgcolor=p["card"],
+        font=dict(family="Inter, sans-serif", color=p["text_body"], size=11.5),
         margin=dict(l=16, r=16, t=48, b=18),
-        hoverlabel=dict(bgcolor=TEXT, font_color="#FFFFFF", font_size=12),
+        hoverlabel=dict(bgcolor=p["hover_bg"], font_color="#FFFFFF", font_size=12),
     )
-    fig.update_xaxes(showgrid=False, linecolor=BORDER, tickfont=dict(color=MUTED))
-    fig.update_yaxes(gridcolor="#F3F4F6", zeroline=False, tickfont=dict(color=MUTED))
+    fig.update_xaxes(showgrid=False, linecolor=p["border"], tickfont=dict(color=p["muted"]))
+    fig.update_yaxes(gridcolor=p["grid"], zeroline=False, tickfont=dict(color=p["muted"]))
     return fig
 
 
@@ -222,12 +278,15 @@ def load_data() -> pd.DataFrame:
 
 
 def main() -> None:
-    inject_css()
     df = load_data()
 
     # Sidebar
     with st.sidebar:
         st.markdown("**Hotel Booking Analysis**")
+        dark_mode = st.toggle("Dark mode", value=False)
+        p = get_palette(dark_mode)
+        inject_css(p, dark_mode)
+
         page = st.radio(
             "View",
             ["Overview", "Drivers", "Recovery model", "Records"],
@@ -328,15 +387,15 @@ def main() -> None:
             f'<div class="split-legend">'
             f'<span><strong>Booking value breakdown</strong></span>'
             f'<span>'
-            f'<span style="color:{TEAL};">■</span> Completed stays {p_stay:.1f}% ({format_inr(stay_rev)}) &nbsp;&nbsp; '
-            f'<span style="color:{AMBER};">■</span> Retained fees {p_ret:.1f}% ({format_inr(retained)}) &nbsp;&nbsp; '
-            f'<span style="color:{RED};">■</span> Lost to cancellation {p_loss:.1f}% ({format_inr(loss)})'
+            f'<span style="color:{p["teal"]};">■</span> Completed stays {p_stay:.1f}% ({format_inr(stay_rev)}) &nbsp;&nbsp; '
+            f'<span style="color:{p["amber"]};">■</span> Retained fees {p_ret:.1f}% ({format_inr(retained)}) &nbsp;&nbsp; '
+            f'<span style="color:{p["red"]};">■</span> Lost to cancellation {p_loss:.1f}% ({format_inr(loss)})'
             f'</span>'
             f'</div>'
             f'<div class="split-track">'
-            f'<div style="width:{p_stay:.2f}%;background:{TEAL};"></div>'
-            f'<div style="width:{p_ret:.2f}%;background:{AMBER};"></div>'
-            f'<div style="width:{p_loss:.2f}%;background:{RED};"></div>'
+            f'<div style="width:{p_stay:.2f}%;background:{p["teal"]};"></div>'
+            f'<div style="width:{p_ret:.2f}%;background:{p["amber"]};"></div>'
+            f'<div style="width:{p_loss:.2f}%;background:{p["red"]};"></div>'
             f'</div>'
             f'</div>'
         )
@@ -350,9 +409,9 @@ def main() -> None:
                 .sort_values("year_month")
             )
             fig = go.Figure()
-            fig.add_bar(x=monthly["year_month"], y=monthly["bookings"], name="Bookings", marker_color=BLUE_LIGHT)
-            fig.add_scatter(x=monthly["year_month"], y=monthly["cancel_rate"], name="Cancel rate (%)", yaxis="y2", mode="lines+markers", line=dict(color=RED, width=2), marker=dict(size=5))
-            fig = style_fig(fig, "Bookings and cancellation rate by check-in month", height=350)
+            fig.add_bar(x=monthly["year_month"], y=monthly["bookings"], name="Bookings", marker_color=p["blue_light"])
+            fig.add_scatter(x=monthly["year_month"], y=monthly["cancel_rate"], name="Cancel rate (%)", yaxis="y2", mode="lines+markers", line=dict(color=p["red"], width=2), marker=dict(size=5))
+            fig = style_fig(fig, "Bookings and cancellation rate by check-in month", p, height=350)
             fig.update_layout(
                 yaxis=dict(title="Bookings"),
                 yaxis2=dict(title="Cancel rate (%)", overlaying="y", side="right", rangemode="tozero", showgrid=False),
@@ -363,10 +422,10 @@ def main() -> None:
         with col_r:
             st_df = filtered["booking_status"].value_counts().reset_index()
             st_df.columns = ["status", "count"]
-            cmap = {"Completed": BLUE, "Cancelled": RED, "No-Show": AMBER, "Confirmed": GRAY_BAR, "Checked-In": TEAL}
+            cmap = {"Completed": p["blue"], "Cancelled": p["red"], "No-Show": p["amber"], "Confirmed": p["gray_bar"], "Checked-In": p["teal"]}
             fig_p = px.pie(st_df, names="status", values="count", hole=0.58, color="status", color_discrete_map=cmap)
             fig_p.update_traces(textposition="outside", textinfo="percent+label")
-            fig_p = style_fig(fig_p, "Reservation status", height=350)
+            fig_p = style_fig(fig_p, "Reservation status", p, height=350)
             fig_p.update_layout(showlegend=False)
             st.plotly_chart(fig_p, width="stretch")
 
@@ -375,17 +434,17 @@ def main() -> None:
         with col_b1:
             ch = filtered.groupby("channel_name", as_index=False).agg(rate=("is_cancelled", lambda s: s.mean() * 100)).sort_values("rate")
             fig_ch = px.bar(ch, x="rate", y="channel_name", orientation="h", text_auto=".1f", labels={"rate": "Cancel rate (%)", "channel_name": ""})
-            fig_ch.update_traces(marker_color=[RED if r >= cancel_rate else BLUE for r in ch["rate"]])
-            fig_ch = style_fig(fig_ch, "Cancellation rate by channel", height=320)
+            fig_ch.update_traces(marker_color=[p["red"] if r >= cancel_rate else p["blue"] for r in ch["rate"]])
+            fig_ch = style_fig(fig_ch, "Cancellation rate by channel", p, height=320)
             st.plotly_chart(fig_ch, width="stretch")
 
         with col_b2:
             prop = filtered.groupby(["hotel_name", "hotel_type"], as_index=False).agg(bookings=("booking_id", "count"), adr=("adr_inr", "mean"), rate=("is_cancelled", lambda s: s.mean() * 100))
-            fig_q = px.scatter(prop, x="adr", y="rate", size="bookings", color="hotel_type", hover_name="hotel_name", color_discrete_sequence=[BLUE, TEAL, AMBER, RED], labels={"adr": "Mean ADR (₹)", "rate": "Cancel rate (%)", "hotel_type": "Type"}, size_max=28)
+            fig_q = px.scatter(prop, x="adr", y="rate", size="bookings", color="hotel_type", hover_name="hotel_name", color_discrete_sequence=[p["blue"], p["teal"], p["amber"], p["red"]], labels={"adr": "Mean ADR (₹)", "rate": "Cancel rate (%)", "hotel_type": "Type"}, size_max=28)
             if len(prop) > 1:
-                fig_q.add_vline(x=prop["adr"].median(), line_dash="dot", line_color="#9CA3AF")
-                fig_q.add_hline(y=prop["rate"].median(), line_dash="dot", line_color="#9CA3AF")
-            fig_q = style_fig(fig_q, "ADR vs cancellation rate by property", height=320)
+                fig_q.add_vline(x=prop["adr"].median(), line_dash="dot", line_color=p["muted"])
+                fig_q.add_hline(y=prop["rate"].median(), line_dash="dot", line_color=p["muted"])
+            fig_q = style_fig(fig_q, "ADR vs cancellation rate by property", p, height=320)
             fig_q.update_layout(legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1))
             st.plotly_chart(fig_q, width="stretch")
 
@@ -400,15 +459,15 @@ def main() -> None:
             lt["ord"] = lt["lead_time_bucket"].map({b: i for i, b in enumerate(BUCKET_ORDER)})
             lt = lt.sort_values("ord")
             fig_lt = px.bar(lt, x="lead_time_bucket", y="rate", text_auto=".1f", labels={"lead_time_bucket": "Lead time", "rate": "Cancel rate (%)"})
-            fig_lt.update_traces(marker_color=BLUE)
-            fig_lt = style_fig(fig_lt, "Cancellation rate by lead time", height=340)
+            fig_lt.update_traces(marker_color=p["blue"])
+            fig_lt = style_fig(fig_lt, "Cancellation rate by lead time", p, height=340)
             st.plotly_chart(fig_lt, width="stretch")
 
         with c2:
             heat = filtered.pivot_table(index="policy_name", columns="lead_time_bucket", values="is_cancelled", aggfunc="mean") * 100
             heat = heat[[b for b in BUCKET_ORDER if b in heat.columns]]
-            fig_h = px.imshow(heat, text_auto=".1f", aspect="auto", color_continuous_scale=[[0, "#F3F4F6"], [0.5, "#FDE68A"], [1, RED]], labels={"color": "Cancel %"})
-            fig_h = style_fig(fig_h, "Policy × lead time cancellation rate (%)", height=340)
+            fig_h = px.imshow(heat, text_auto=".1f", aspect="auto", color_continuous_scale=[[0, p["heat_low"]], [0.5, p["heat_mid"]], [1, p["red"]]], labels={"color": "Cancel %"})
+            fig_h = style_fig(fig_h, "Policy × lead time cancellation rate (%)", p, height=340)
             st.plotly_chart(fig_h, width="stretch")
 
         st.html('<div class="sec-label">Channel commission impact &amp; loyalty</div>')
@@ -418,8 +477,8 @@ def main() -> None:
             econ["Gross ADR"] = econ["gross"] / econ["nights"].replace(0, pd.NA)
             econ["Net ADR"] = (econ["gross"] - econ["comm"]) / econ["nights"].replace(0, pd.NA)
             em = econ.melt(id_vars="channel_name", value_vars=["Gross ADR", "Net ADR"], var_name="Type", value_name="INR")
-            fig_a = px.bar(em, x="channel_name", y="INR", color="Type", barmode="group", color_discrete_map={"Gross ADR": GRAY_BAR, "Net ADR": BLUE}, labels={"channel_name": "", "INR": "₹ / night"})
-            fig_a = style_fig(fig_a, "Gross vs net ADR after commission", height=340)
+            fig_a = px.bar(em, x="channel_name", y="INR", color="Type", barmode="group", color_discrete_map={"Gross ADR": p["gray_bar"], "Net ADR": p["blue"]}, labels={"channel_name": "", "INR": "₹ / night"})
+            fig_a = style_fig(fig_a, "Gross vs net ADR after commission", p, height=340)
             fig_a.update_layout(legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1))
             st.plotly_chart(fig_a, width="stretch")
 
@@ -429,15 +488,15 @@ def main() -> None:
             ld["ord"] = ld["loyalty_tier"].map({k: i for i, k in enumerate(lo)})
             ld = ld.sort_values("ord")
             fig_l = px.bar(ld, x="loyalty_tier", y="rate", text_auto=".1f", labels={"loyalty_tier": "Loyalty tier", "rate": "Cancel rate (%)"})
-            fig_l.update_traces(marker_color=TEAL)
-            fig_l = style_fig(fig_l, "Cancellation rate by loyalty tier", height=340)
+            fig_l.update_traces(marker_color=p["teal"])
+            fig_l = style_fig(fig_l, "Cancellation rate by loyalty tier", p, height=340)
             st.plotly_chart(fig_l, width="stretch")
 
         htl = filtered.groupby("hotel_name", as_index=False).agg(rate=("is_cancelled", lambda s: s.mean() * 100)).sort_values("rate")
         fig_htl = px.bar(htl, x="rate", y="hotel_name", orientation="h", text_auto=".1f", labels={"rate": "Cancel rate (%)", "hotel_name": ""})
-        fig_htl.update_traces(marker_color=[RED if r >= htl["rate"].mean() else BLUE for r in htl["rate"]])
-        fig_htl.add_vline(x=htl["rate"].mean(), line_dash="dash", line_color=MUTED, annotation_text=f"Avg {htl['rate'].mean():.1f}%", annotation_position="top right")
-        fig_htl = style_fig(fig_htl, "Cancellation rate by property", height=400)
+        fig_htl.update_traces(marker_color=[p["red"] if r >= htl["rate"].mean() else p["blue"] for r in htl["rate"]])
+        fig_htl.add_vline(x=htl["rate"].mean(), line_dash="dash", line_color=p["muted"], annotation_text=f"Avg {htl['rate'].mean():.1f}%", annotation_position="top right")
+        fig_htl = style_fig(fig_htl, "Cancellation rate by property", p, height=400)
         st.plotly_chart(fig_htl, width="stretch")
 
     # ------------------------------------------------------------------
@@ -479,8 +538,8 @@ def main() -> None:
                 metric_box("Stays saved", f"{saved:,}", f"Comm. saved: {format_inr(rec_comm)}")
 
         sdf = pd.DataFrame({"Scenario": ["Current", "Estimated"], "Revenue (Cr)": [realized / 1e7, (realized + upside) / 1e7]})
-        fig_s = px.bar(sdf, x="Scenario", y="Revenue (Cr)", text_auto=".2f", color="Scenario", color_discrete_map={"Current": GRAY_BAR, "Estimated": TEAL}, labels={"Revenue (Cr)": "₹ Crore"})
-        fig_s = style_fig(fig_s, "Realized revenue: current vs estimated", height=270)
+        fig_s = px.bar(sdf, x="Scenario", y="Revenue (Cr)", text_auto=".2f", color="Scenario", color_discrete_map={"Current": p["gray_bar"], "Estimated": p["teal"]}, labels={"Revenue (Cr)": "₹ Crore"})
+        fig_s = style_fig(fig_s, "Realized revenue: current vs estimated", p, height=270)
         fig_s.update_layout(showlegend=False)
         st.plotly_chart(fig_s, width="stretch")
 
